@@ -1,0 +1,69 @@
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Ignore Jupyter notebook temporary files
+*.ipynb~
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore virtual environments
+venv/
+env/
+.venv/
+
+# Ignore conda environments
+.env/
+.conda/
+
+# Ignore IDE-specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore data and log files
+*.log
+*.csv
+*.json
+*.xlsx
+*.db
+*.sqlite
+
+# Ignore compiled files
+*.pyc
+*.so
+*.dll
+
+# Ignore macOS-specific files
+.DS_Store
+
+# Ignore environment files (except requirements.txt)
+.env
+*.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Ignore Jupyter config and data directories
+.jupyter/
+.jupyter_cache/
+
+# Ignore output files from notebooks
+*.html
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Ignore pipenv files
+Pipfile
+Pipfile.lock
+
+# Ignore pytest cache
+.pytest_cache/
