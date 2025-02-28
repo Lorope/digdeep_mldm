@@ -20,19 +20,23 @@ Any extra packages like tensorflow or pytorch will need to be installed seperate
     ```bash
     git clone https://gitlab.surrey.ac.uk/fs00886/digdeep-mldm-2025.git
     ```
-2. Setup the [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)
+2. `cd` into the directory
+    ```bash
+    cd digdeep-mldm-2025
+    ```
+3. Setup the [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)
     ```bash
     conda env create -f environment.yml
     ```
-3. Switch to the project environment (may need to do this eveytime you open terminal)
+4. Switch to the project environment (may need to do this eveytime you open terminal)
     ```bash
     conda activate digdeep
     ```
-4. (*Optional*) Set this environment as default on mac or linux
+5. (*Optional*) Set this environment as default on mac or linux
     ```bash
     echo -e "\n# Automatically activate the digdeep conda environment\nif [ -f \"$(conda info --base)/etc/profile.d/conda.sh\" ]; then\n    . \"$(conda info --base)/etc/profile.d/conda.sh\"\nfi\nconda activate digdeep" >> ~/.bashrc
     ```
-5. (*Optional*) Apply the default changes to current session
+6. (*Optional*) Apply the default changes to current session
     ```bash
     source ~/.bashrc
     ```
