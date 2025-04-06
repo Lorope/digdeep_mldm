@@ -1,0 +1,111 @@
+Feature Name : WK_col	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : WK_row	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : WR_col	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : WR_row	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : BK_col	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : BK_row	 (Not Encoded) - 8
+	0
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+Feature Name : dist_col_WK_WR	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+Feature Name : dist_col_WK_BK	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+Feature Name : dist_col_WR_BK	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+Feature Name : dist_row_WK_WR	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+Feature Name : dist_row_WK_BK	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+Feature Name : dist_row_WR_BK	 (Encoded) - 8
+	g0	[-7---6]
+	g1	[-5---4]
+	g2	[-3---2]
+	g3	[-1--0]
+	g4	[1--2]
+	g5	[3--4]
+	g6	[5--6]
+	g7	[7--7]
+illegal
+	0	pos_example.f
+	1	neg_example.n
