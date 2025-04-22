@@ -29,13 +29,6 @@
 :- determination(illegal/6, lt/2).
 
 
-
-
-
-
-
-
-
 %%%%%%%%%%%%%%%%%%%%% Background Knowledge %%%%%%%%%%%%%%%%%%%%
 
 :-begin_bg.
