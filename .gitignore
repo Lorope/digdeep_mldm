@@ -67,3 +67,20 @@ Pipfile.lock
 
 # Ignore pytest cache
 .pytest_cache/
+
+# Ignore saved files
+*.txt
+*.pkl
+
+# Ignore PyGol files
+meta_data.info
+neg_example.n
+pos_example.f
+negative_bottom_clause
+BK.pl
+
+# Ignore archive of modified PyILP files
+PyILP_janus.py
+PyILP_modules.py
+PyILP_theory_change.py
+PyILP.py
