@@ -76,6 +76,7 @@ Pipfile.lock
 meta_data.info
 neg_example.n
 pos_example.f
+positive_bottom_clause
 negative_bottom_clause
 BK.pl
 
