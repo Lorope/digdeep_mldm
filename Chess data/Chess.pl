@@ -15,6 +15,9 @@
 
 :- aleph_set(i,2).
 
+% Type of aleph search
+%:- aleph_set(search, rls).
+
 %%%%%%%%%%%%%%%%%%%%%%% Mode Declarations %%%%%%%%%%%%%%%%%%%%%
 % Rules will take the form of relative positions
 

@@ -15,6 +15,9 @@
 
 :- aleph_set(i,2).
 
+% Type of aleph search
+%:- aleph_set(search, rls).
+
 % Set allowance for noise
 %:- set(noise,0.3).
 
@@ -24,7 +27,6 @@
 :- modeh(1,illegal(+int,+int,+int,+int,+int,+int)).
 %:- modeb(*,lt(+int,+int)).
 %:- modeb(*,adj(+int,+int)).
-
 
 %%%%%%%%%%%%%%%%%%%%%%%% Determinations %%%%%%%%%%%%%%%%%%%%%%%
 % Telling Aleph which background predicates can help define 'illegal/6' (none in this case)
