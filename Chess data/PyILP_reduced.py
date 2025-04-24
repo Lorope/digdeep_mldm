@@ -9,6 +9,7 @@ from pyswip import Prolog
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, confusion_matrix
 
 
+
 def read_example(file_name):
     file_1 = open(file_name, 'r')
     lines = file_1.readlines()
@@ -21,12 +22,16 @@ def read_example(file_name):
     return list_1
 
 
+
+
 def learn_theory_aleph(file_name):
     prolog = Prolog()
     program_name = file_name[:-3]
     prolog.consult(file_name)
     a = list(prolog.query("induce(program_name)"))
     b = list(prolog.query("aleph:write_rules('theory.txt',program_name)"))
+
+
 
 
 def generate_theory_aleph(file_name):
@@ -46,6 +51,8 @@ def generate_theory_aleph(file_name):
             else:
                 string = string + i
     return hypo
+
+
 
 
 def prolog_predict(theory, file_1, pos, neg, new_kernel=False):
@@ -88,6 +95,9 @@ def prolog_predict(theory, file_1, pos, neg, new_kernel=False):
     return predictions
 
 
+
+
+
 def aleph(aleph_bk, pos_fold_ex, neg_fold_ex):
     
     temp_file = "aleph_bk_1.pl"
@@ -112,8 +122,11 @@ def aleph(aleph_bk, pos_fold_ex, neg_fold_ex):
     os.remove(temp_file)
     return theory
 
+
+
+
 def aleph_learn(file="BK.pl", positive_example="pos_example.f",
-                negative_example="neg_example.n", shuffle=False):
+                negative_example="neg_example.n", shuffle=True):
     start_time = time.time()
     
     if type(positive_example) == list:
@@ -133,6 +146,8 @@ def aleph_learn(file="BK.pl", positive_example="pos_example.f",
     aleph_learn_time = time.time() - start_time
     
     return H_2
+
+
 
 
 def aleph_metrics(y_true, y_pred):
@@ -157,6 +172,9 @@ def aleph_metrics(y_true, y_pred):
         "confusion_matrix": confusion_matrix(y_true, y_pred).tolist()  # Convert to list for easier handling
     }
     return metrics
+
+
+
 
 
 def aleph_K_fold_split(n_folds, pos, neg, test_size):
@@ -186,7 +204,9 @@ def aleph_K_fold_split(n_folds, pos, neg, test_size):
     return data_segmented
 
 
-def summary_statistics(results, n_folds):
+
+
+def display_summary_statistics(results, n_folds):
     print("\nSummary statistics:")
     for metric in ['accuracy', 'precision', 'recall', 'f1_score', 'roc_auc']:
         mean = sum([results[f"fold_{f}"]['metrics'][metric] for f in range(1, n_folds + 1)]) / n_folds
@@ -194,12 +214,16 @@ def summary_statistics(results, n_folds):
         print(f"{metric.capitalize()} - Mean: {mean}, Std: {std}")
 
 
-def aleph_cross_val(file, data_segmented, n_folds):
+
+
+def aleph_cross_val(file, data_segmented, shuffle=True):
     '''
     For each model trained on a fold, return the predictions, hypothesis, and metrics.
     '''
 
     results = {}
+
+    n_folds = len(data_segmented) / 2 if 'pos_test' not in data_segmented else (len(data_segmented) - 2) // 2
 
     for f in range(1, n_folds + 1):
         
@@ -223,11 +247,10 @@ def aleph_cross_val(file, data_segmented, n_folds):
             file=file,
             positive_example=train_pos,
             negative_example=train_neg,
-            shuffle=True,
+            shuffle=shuffle,
             )
         
         # Collect hypothesis, ground_truth, predictions, and metrics for each fold
-        #hyp = hypothesis
         y_pred = prolog_predict(theory=hypothesis, file_1=file, pos=val_pos, neg=val_neg)
         metrics = aleph_metrics(y_true, y_pred)
 
@@ -242,48 +265,32 @@ def aleph_cross_val(file, data_segmented, n_folds):
 
 
     # Calculate and display mean and std for each metric
-    summary_statistics(results, n_folds)
-    # print("\nSummary statistics:")
-    # for metric in ['accuracy', 'precision', 'recall', 'f1_score', 'roc_auc']:
-    #     mean = sum([results[f"fold_{f}"]['metrics'][metric] for f in range(1, n_folds + 1)]) / n_folds
-    #     std = (sum([(results[f"fold_{f}"]['metrics'][metric] - mean) ** 2 for f in range(1, n_folds + 1)]) / n_folds) ** 0.5
-    #     print(f"{metric.capitalize()} - Mean: {mean}, Std: {std}")
+    display_summary_statistics(results, n_folds)
+
+    return results
 
 
-    # Create and display combined hypothesis
-    combined_hypothesis = []
-    for f in range(1, n_folds + 1):
-        h = results[f"fold_{f}"]['hypothesis']
-        h_new = [c for c in h if c not in combined_hypothesis]
-        combined_hypothesis.extend(h_new)
-
-    print(f"\nCombined Hypothesis:{combined_hypothesis}")
 
 
-    return results, combined_hypothesis
-
-def save_CV_results_and_hypothesis(results, combined_hypothesis, results_file, hypothesis_file):
+def save_CV_results_and_hypothesis(results, results_file):
     '''
     Save the results and combined hypothesis to files.
     '''
     with open(results_file, 'wb') as rf:
         pickle.dump(results, rf)
-    with open(hypothesis_file, 'wb') as hf:
-        pickle.dump(combined_hypothesis, hf)
 
     print(f"Results saved to {results_file}")
-    print(f"Combined hypothesis saved to {hypothesis_file}")
 
-def load_CV_results_and_hypothesis(results_file, hypothesis_file):
+
+
+
+def load_CV_results_and_hypothesis(results_file):
     """
     Load results and combined_hypothesis from files.
     """
     with open(results_file, 'rb') as rf:
         results = pickle.load(rf)
-    with open(hypothesis_file, 'rb') as hf:
-        combined_hypothesis = pickle.load(hf)
     print(f"Results loaded from {results_file}")
-    print(f"Combined hypothesis loaded from {hypothesis_file}\n\n")
 
     # Display the loaded results
     n_folds = len(results)
@@ -292,6 +299,6 @@ def load_CV_results_and_hypothesis(results_file, hypothesis_file):
         print("Model {}: {}".format(f, results[f"fold_{f}"]['hypothesis']))
         print("Accuracy: {}".format(results[f"fold_{f}"]['metrics']['accuracy']))
     
-    summary_statistics(results, n_folds)
+    display_summary_statistics(results, n_folds)
 
-    return results, combined_hypothesis
+    return results
