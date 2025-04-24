@@ -98,35 +98,67 @@ def prolog_predict(theory, file_1, pos, neg, new_kernel=False):
 
 
 
-def aleph(aleph_bk, pos_fold_ex, neg_fold_ex):
-    
+def aleph(aleph_bk, pos_fold_ex, neg_fold_ex, settings):
+    aleph_swipl = [":- use_module(aleph).", ":- if(current_predicate(use_rendering/1)).",
+                   ":- use_rendering(prolog).", ":- endif.", ":- aleph.",
+                   ":-style_check(-discontiguous)."]
+
     temp_file = "aleph_bk_1.pl"
-    file_1 = open(temp_file, 'w')
-    file_2 = open(aleph_bk, 'r')
-    for line in file_2.readlines():
-        file_1.write(line)
-        # file_1.write("\n")
-    file_1.write("\n:-begin_in_pos.\n")
-    for i in pos_fold_ex:
-        file_1.write("\n" + str(i))
-    file_1.write("\n:-end_in_pos.\n")
-    file_1.write("\n:-begin_in_neg.\n")
-    for i in neg_fold_ex:
-        file_1.write("\n" + str(i))
-    file_1.write("\n:-end_in_neg.")
-    file_1.close()
-    file_2.close()
+    if type(settings) == list:
+        file_1 = open(temp_file, 'w')
+        file_2 = open(aleph_bk, 'r')
+        for line in file_2.readlines():
+            file_1.write(line)
+            # file_1.write("\n")
+        file_1.write("\n:-begin_in_pos.\n")
+        for i in pos_fold_ex:
+            file_1.write("\n" + str(i))
+        file_1.write("\n:-end_in_pos.\n")
+        file_1.write("\n:-begin_in_neg.\n")
+        for i in neg_fold_ex:
+            file_1.write("\n" + str(i))
+        file_1.write("\n:-end_in_neg.")
+        file_1.close()
+        file_2.close()
+    else:
+        file_1 = open(temp_file, 'w')
+        for i in aleph_swipl:
+            file_1.write(i + "\n")
+
+        file_2 = open(settings, 'r')
+        for line in file_2.readlines():
+            file_1.write(line)
+            # file_1.write("\n")
+        file_2.close()
+
+        file_1.write("\n:-begin_bg.\n")
+        file_3 = open(aleph_bk, 'r')
+        for line in file_3.readlines():
+            file_1.write(line)
+            # file_1.write("\n")
+        file_1.write("\n:-end_bg.\n")
+        file_3.close()
+        file_1.write("\n:-begin_in_pos.\n")
+        for i in pos_fold_ex:
+            file_1.write("\n" + str(i))
+        file_1.write("\n:-end_in_pos.\n")
+        file_1.write("\n:-begin_in_neg.\n")
+        for i in neg_fold_ex:
+            file_1.write("\n" + str(i))
+        file_1.write("\n:-end_in_neg.\n")
+        file_1.close()
 
     learn_theory_aleph(temp_file)
     theory = generate_theory_aleph(temp_file)
-    os.remove(temp_file)
+    # os.remove(temp_file)
     return theory
 
 
 
 
+
 def aleph_learn(file="BK.pl", positive_example="pos_example.f",
-                negative_example="neg_example.n", shuffle=True):
+                negative_example="neg_example.n", shuffle=True, settings=[]):
     start_time = time.time()
     
     if type(positive_example) == list:
@@ -142,7 +174,7 @@ def aleph_learn(file="BK.pl", positive_example="pos_example.f",
         random.shuffle(positive_example_ids)
         random.shuffle(negative_example_ids)
     
-    H_2 = aleph(file, positive_example_ids, negative_example_ids)
+    H_2 = aleph(file, positive_example_ids, negative_example_ids, settings)
     aleph_learn_time = time.time() - start_time
     
     return H_2
@@ -216,7 +248,7 @@ def display_summary_statistics(results, n_folds):
 
 
 
-def aleph_cross_val(file, data_segmented, shuffle=True):
+def aleph_cross_val(file, data_segmented, shuffle=True, settings=[]):
     '''
     For each model trained on a fold, return the predictions, hypothesis, and metrics.
     '''
@@ -248,6 +280,7 @@ def aleph_cross_val(file, data_segmented, shuffle=True):
             positive_example=train_pos,
             negative_example=train_neg,
             shuffle=shuffle,
+            settings=settings
             )
         
         # Collect hypothesis, ground_truth, predictions, and metrics for each fold
