@@ -158,7 +158,7 @@ def aleph(aleph_bk, pos_fold_ex, neg_fold_ex, settings):
 
 
 def aleph_learn(file="BK.pl", positive_example="pos_example.f",
-                negative_example="neg_example.n", shuffle=True, settings=[]):
+                negative_example="neg_example.n", shuffle=True, settings=[], random_seed=0):
     start_time = time.time()
     
     if type(positive_example) == list:
@@ -171,6 +171,7 @@ def aleph_learn(file="BK.pl", positive_example="pos_example.f",
         negative_example_ids = read_example(negative_example)
 
     if shuffle == True:
+        random.seed(random_seed)
         random.shuffle(positive_example_ids)
         random.shuffle(negative_example_ids)
     
@@ -249,7 +250,7 @@ def display_summary_statistics(results, n_folds):
 
 
 
-def aleph_cross_val(file, data_segmented, shuffle=True, settings=[]):
+def aleph_cross_val(file, data_segmented, shuffle=True, settings=[], random_seed=0):
     '''
     For each model trained on a fold, return the predictions, hypothesis, and metrics.
     '''
@@ -281,7 +282,8 @@ def aleph_cross_val(file, data_segmented, shuffle=True, settings=[]):
             positive_example=train_pos,
             negative_example=train_neg,
             shuffle=shuffle,
-            settings=settings
+            settings=settings,
+            random_seed=random_seed
             )
         
         # Collect hypothesis, ground_truth, predictions, and metrics for each fold
