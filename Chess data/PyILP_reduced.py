@@ -209,7 +209,8 @@ def aleph_metrics(y_true, y_pred):
 
 
 
-def aleph_K_fold_split(n_folds, pos, neg, test_size):
+def aleph_K_fold_split(n_folds, pos, neg, test_size, random_seed=0):
+    random.seed(random_seed)
     # Shuffle the data
     random.shuffle(pos)
     random.shuffle(neg)
