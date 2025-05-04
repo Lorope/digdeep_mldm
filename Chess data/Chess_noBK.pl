@@ -19,14 +19,14 @@
 %:- aleph_set(search, rls).
 
 % Set allowance for noise
-%:- set(noise,0.3).
+%:- aleph_set(noise,10).
 
 %%%%%%%%%%%%%%%%%%%%%%% Mode Declarations %%%%%%%%%%%%%%%%%%%%%
 % Rules will take the form of relative positions
 
 :- modeh(1,illegal(+int,+int,+int,+int,+int,+int)).
-%:- modeb(*,lt(+int,+int)).
-%:- modeb(*,adj(+int,+int)).
+
+%:- abducible(illegal/6)
 
 %%%%%%%%%%%%%%%%%%%%%%%% Determinations %%%%%%%%%%%%%%%%%%%%%%%
 % Telling Aleph which background predicates can help define 'illegal/6' (none in this case)
