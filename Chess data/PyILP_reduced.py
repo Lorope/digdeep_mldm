@@ -28,10 +28,6 @@ def learn_theory_aleph(file_name):
     prolog = Prolog()
     program_name = file_name[:-3]
     prolog.consult(file_name)
-    print("Retracting...")
-    prolog.query('retractall(illegal(_,_,_,_,_,_))')
-    prolog.query('retractall(lt(_,_))')
-    prolog.query('retractall(adj(_,_))')
     a = list(prolog.query("induce(program_name)"))
     b = list(prolog.query("aleph:write_rules('theory.txt',program_name)"))
 
