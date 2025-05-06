@@ -28,6 +28,10 @@ def learn_theory_aleph(file_name):
     prolog = Prolog()
     program_name = file_name[:-3]
     prolog.consult(file_name)
+    print("Retracting...")
+    prolog.query('retractall(illegal(_,_,_,_,_,_))')
+    prolog.query('retractall(lt(_,_))')
+    prolog.query('retractall(adj(_,_))')
     a = list(prolog.query("induce(program_name)"))
     b = list(prolog.query("aleph:write_rules('theory.txt',program_name)"))
 
@@ -250,14 +254,14 @@ def display_summary_statistics(results, n_folds):
 
 
 
-def aleph_cross_val(file, data_segmented, shuffle=True, settings=[], random_seed=0):
+def aleph_cross_val(file, data_segmented, shuffle=True, settings=[], verbose=False, random_seed=0):
     '''
     For each model trained on a fold, return the predictions, hypothesis, and metrics.
     '''
 
     results = {}
 
-    n_folds = len(data_segmented) / 2 if 'pos_test' not in data_segmented else (len(data_segmented) - 2) // 2
+    n_folds = int(len(data_segmented) / 2) if 'pos_test' not in data_segmented else (len(data_segmented) - 2) // 2
 
     for f in range(1, n_folds + 1):
         
@@ -295,9 +299,10 @@ def aleph_cross_val(file, data_segmented, shuffle=True, settings=[], random_seed
                                 'predictions': y_pred,
                                 'metrics': metrics}
 
-        
-        print(f"Model {f}: {hypothesis}")
-        print(f"Accuracy: {metrics['accuracy']}")
+        if verbose:
+            print(f"Model {f}: {hypothesis}")
+            print(f"Accuracy: {metrics['accuracy']}")
+            print(f"Recall: {metrics['recall']}")
 
 
     # Calculate and display mean and std for each metric
