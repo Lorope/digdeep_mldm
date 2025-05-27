@@ -1,6 +1,6 @@
+%%%%%%%%%%%%%%%%%%%%% Background Knowledge %%%%%%%%%%%%%%%%%%%%
 
-!- determination(legal/6,adj/2).
-!- determination(legal/6,lt/2).
+:-begin_bg.
 
 % lt = less than
 % <(R/C, R/C)
@@ -57,3 +57,4 @@ adj(4,3).
 adj(3,2).
 adj(2,1).
 adj(1,0).
+:- end_bg.
