@@ -6,7 +6,7 @@ You may need to either add a password to your account or add an ssh key. It is e
 [add a password](https://gitlab.surrey.ac.uk/-/user_settings/password/edit) and clone the repo using the `HTTPS` option.
 
 ## Running the Code
-For the sake of consistency we will be using [conda](https://anaconda.org/) as package manager and will be starting
+For the sake of consistency we will be using `Virtual environment` as environment and will be starting
 the project on the same base envinronment. The base env will install the following:
 - `python=3.10.14`
 - `jupyterlab=4.3.5`
@@ -14,7 +14,7 @@ the project on the same base envinronment. The base env will install the followi
 - `pandas==2.2.3`
 - `gymnasium=1.0.0` (*[Gymnasium](https://gymnasium.farama.org/)*)
 
-Any extra packages like tensorflow or pytorch will need to be installed seperately via conda.
+Any extra packages like tensorflow or pytorch will need to be installed seperately via pip.
 ### Setting Up
 1. Clone the repository:
     ```bash
@@ -24,21 +24,19 @@ Any extra packages like tensorflow or pytorch will need to be installed seperate
     ```bash
     cd digdeep-mldm-2025
     ```
-3. Setup the [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)
+3. Setup the virtual environment
     ```bash
-    conda env create -f environment.yml
+    python3 -m venv digdeep
     ```
-4. Switch to the project environment (may need to do this eveytime you open terminal)
+4. Switch to the project environment with either of these commands (may need to do this eveytime you open terminal)
     ```bash
-    conda activate digdeep
+    source digdeep/bin/activate # linux or macos
     ```
-5. (*Optional*) Set this environment as default on mac or linux
     ```bash
-    echo -e "\n# Automatically activate the digdeep conda environment\nif [ -f \"$(conda info --base)/etc/profile.d/conda.sh\" ]; then\n    . \"$(conda info --base)/etc/profile.d/conda.sh\"\nfi\nconda activate digdeep" >> ~/.bashrc
+    digdeep\Scripts\activate.bat # windows
     ```
-6. (*Optional*) Apply the default changes to current session
+5. install the requirements from `requirements.txt`
     ```bash
-    source ~/.bashrc
+    pip install -r requirements.txt
     ```
-### Not Working?
-If the terminal doesn't work I have attached a `requirements.txt` just make sure to use python `3.10`.
+6. (*important*) make sure you have [SWI-Prolog](https://www.swi-prolog.org/build/unix.html) installed.(preinstalled on lab machines)
