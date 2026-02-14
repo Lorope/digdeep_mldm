@@ -168,7 +168,7 @@ class AlephClassifier(BaseEstimator, ClassifierMixin):
         Input is examples parsed into list
         """
         # Mute pipeline fit warning
-        warnings.simplefilter("ignore", category=FutureWarning)
+        # warnings.simplefilter("ignore", category=FutureWarning)
         
         # initialize a random program name to avoid loading conflicts
         self.program_name = ''.join(random.choices(string.ascii_lowercase, k=10))
@@ -210,7 +210,8 @@ class AlephClassifier(BaseEstimator, ClassifierMixin):
 
         temp_theory_file = f"theory_{self.program_name}.txt"
         _ = list(self.prolog.query("aleph:write_rules('"+temp_theory_file+f"',{self.program_name})"))
-        self.theory = self._parse_theory(temp_theory_file)
+        self.theory_ = self._parse_theory(temp_theory_file)
+        self.theory = self.theory_
 
         # Clean slate
         if self.silent:
@@ -241,7 +242,7 @@ class AlephClassifier(BaseEstimator, ClassifierMixin):
         
         with open(temp_file, 'a') as f:
             # Write theory
-            for line in self.theory:
+            for line in self.theory_:
                 clean_line = self._underscore_singletons(line)
                 f.write("\n"+clean_line)
 
